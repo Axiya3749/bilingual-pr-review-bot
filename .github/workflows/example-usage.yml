@@ -1,0 +1,25 @@
+# This is an EXAMPLE. Once this action is published, other repos would
+# copy a workflow like this into their OWN .github/workflows/ folder.
+
+name: Bilingual PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write # needed so the bot can post a comment
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run bilingual PR review
+        uses: Axiya3749/bilingual-pr-review-bot@v1 # replace with your published repo + tag
+        with:
+          openai_api_key: ${{ secrets.OPENAI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}

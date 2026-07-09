@@ -1,0 +1,28 @@
+name: "Bilingual PR Review Bot"
+description: "Reviews pull requests with OpenAI and posts feedback in English and Mandarin."
+author: "Axiya3749"
+
+inputs:
+  openai_api_key:
+    description: "OpenAI API key (store as a repo secret, never commit it)"
+    required: true
+  github_token:
+    description: "Token used to post comments back to the PR"
+    required: true
+    default: ${{ github.token }}
+  model:
+    description: "OpenAI model to use for the review"
+    required: false
+    default: "gpt-5.4-mini"
+  max_diff_chars:
+    description: "Max characters of diff sent to the model (keeps cost/latency bounded)"
+    required: false
+    default: "12000"
+
+runs:
+  using: "node20"
+  main: "dist/index.js"
+
+branding:
+  icon: "message-square"
+  color: "blue"
