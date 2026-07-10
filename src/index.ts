@@ -49,7 +49,7 @@ async function run(): Promise<void> {
     // The API returns the diff as plain text when we ask for format "diff".
     let diff = diffResponse.data as unknown as string;
 
-    if (!diff || diff.trim().length === 0) {
+    if (!diff && diff.trim().length === 0) {
       core.info("Diff is empty, nothing to review.");
       return;
     }
