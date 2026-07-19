@@ -81,3 +81,13 @@ uses: Axiya3749/bilingual-pr-review-bot@b8be2f727057cd0163765a5c481bc0901db378e3
 ```
 
 Check the [commits on the v1 tag](https://github.com/Axiya3749/bilingual-pr-review-bot/commits/v1) for the latest SHA if this one has since moved.
+
+## Security
+
+`@v1` is a floating tag and can be moved to a different commit later. For production use, pin to a specific commit SHA instead:
+
+```yaml
+uses: Axiya3749/bilingual-pr-review-bot@b8be2f727057cd0163765a5c481bc0901db378e3 # v1
+```
+
+Check the [commits on the v1 tag](https://github.com/Axiya3749/bilingual-pr-review-bot/commits/v1) for the latest SHA if this one has since moved.
