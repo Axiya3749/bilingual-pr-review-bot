@@ -35697,10 +35697,17 @@ const openai_1 = __importDefault(__nccwpck_require__(2583));
 async function run() {
     try {
         // ---- 1. Read the inputs defined in action.yml ----
-        const openaiApiKey = core.getInput("openai_api_key", { required: true });
+        const openaiApiKey = core.getInput("openai_api_key");
         const githubToken = core.getInput("github_token", { required: true });
         const model = core.getInput("model") || "gpt-5.4-mini";
         const maxDiffChars = parseInt(core.getInput("max_diff_chars") || "12000", 10);
+        // If this PR came from a fork, GitHub does not expose repo secrets to
+        // `pull_request`-triggered workflows, for security reasons. Skip quietly
+        // instead of crashing with a red X on external contributors' PRs.
+        if (!openaiApiKey) {
+            core.info("OPENAI_API_KEY was not available for this run (common for PRs from forks, where GitHub withholds secrets). Skipping review.");
+            return;
+        }
         // ---- 2. Figure out which PR triggered this run ----
         const context = github.context;
         const pullRequest = context.payload.pull_request;
